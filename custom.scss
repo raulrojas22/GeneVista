@@ -1,0 +1,199 @@
+/* Estilos personalizados para la aplicación */
+
+/* Variables de color */
+$primary-color: #2C3E50;
+$accent-color: #18BC9C;
+$hover-accent: #128F76;
+$text-color: #2C3E50;
+$light-bg: #F8F9FA;
+$white: #FFFFFF;
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Estilos generales */
+body {
+  color: $text-color;
+}
+
+/* Navbar */
+.navbar {
+  background-color: $primary-color !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  
+  .navbar-brand, .nav-link {
+    color: $white !important;
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: $accent-color !important;
+    }
+  }
+  
+  .nav-link.active {
+    color: $accent-color !important;
+  }
+}
+
+/* Botones */
+.btn-primary {
+  background-color: $accent-color !important;
+  border-color: $accent-color !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background-color: $hover-accent !important;
+    border-color: $hover-accent !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Tarjetas */
+.card {
+  animation: fadeIn 0.5s ease-in-out;
+  background: $white;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  
+  &:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  }
+  
+  .card-header {
+    background: $primary-color !important;
+    color: $white !important;
+    border-bottom: none;
+    padding: 15px 20px;
+    font-weight: 600;
+    border-radius: 5px 5px 0 0;
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+}
+
+/* Botón de descarga */
+.btn-download {
+  background-color: $accent-color !important;
+  border-color: $accent-color !important;
+  color: $white;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    opacity: 1;
+    background-color: $hover-accent !important;
+    border-color: $hover-accent !important;
+  }
+}
+
+/* Panel lateral */
+.panel-content {
+  background-color: $white;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  label {
+    color: $text-color;
+    font-weight: 500;
+  }
+}
+
+/* Notificaciones y alertas */
+.alert {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  min-width: 300px;
+  animation: slideIn 0.5s ease-in-out;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  
+  &.alert-success {
+    background-color: $accent-color;
+    color: $white;
+  }
+  
+  &.alert-danger {
+    background-color: #E74C3C;
+    color: $white;
+  }
+  
+  &.alert-info {
+    background-color: #3498DB;
+    color: $white;
+  }
+}
+
+/* Spinner de carga */
+.waiter-overlay {
+  background-color: rgba(255, 255, 255, 0.9);
+  
+  .loading-message {
+    color: $primary-color;
+    font-size: 1.2em;
+    margin-top: 15px;
+    font-weight: 500;
+  }
+}
+
+/* Contenedor del gráfico */
+.girafe_container {
+  transition: all 0.3s ease;
+  border-radius: 5px;
+  overflow: hidden;
+  
+  &:hover {
+    box-shadow: 0 0 15px rgba($accent-color, 0.2);
+  }
+}
+
+/* Ajustes responsivos */
+@media (max-width: 768px) {
+  .card {
+    margin: 10px;
+    
+    .card-body {
+      padding: 15px;
+    }
+  }
+  
+  .alert {
+    width: 90%;
+    right: 5%;
+    bottom: 10px;
+  }
+  
+  .panel-content {
+    padding: 15px;
+  }
+} 
